@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AFS Flex Spaces offers flexible, professional co-working spaces for your goals.">
+  <title>AFS Flex Spaces | Home</title>
+  <style>
+    :root {
+      --navy: #0A2540;
+      --gold: #C9A227;
+      --charcoal: #2D3436;
+      --white: #FFFFFF;
+      --light: #F5F7FA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    /* Header and navigation */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      color: var(--white);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      font-size: .95rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.5);
+      background: transparent;
+      color: var(--white);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(10,37,64,.94) 0%, rgba(10,37,64,.78) 48%, rgba(10,37,64,.20) 100%),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+    }
+    .hero-content { max-width: 650px; padding: 90px 0; }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .hero .tagline {
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+      margin-bottom: 30px;
+    }
+    .gold-button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 25px;
+      border-radius: 5px;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .gold-button:hover { background: #ddb638; transform: translateY(-2px); }
+
+    /* Shared section styles */
+    section { padding: 78px 0; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+    .section-heading p { max-width: 650px; margin: auto; color: #647078; }
+
+    /* Why choose us */
+    .features { background: var(--light); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .feature-card {
+      background: var(--white);
+      padding: 28px 22px;
+      text-align: center;
+      border-radius: 9px;
+      border: 1px solid #e7ebef;
+      box-shadow: 0 5px 18px rgba(10,37,64,.06);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(10,37,64,.11);
+    }
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: #fbf4dc;
+      color: var(--navy);
+      font-size: 1.55rem;
+    }
+    .feature-card h3 { color: var(--navy); margin-bottom: 9px; }
+    .feature-card p { color: #647078; font-size: .95rem; }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .testimonial-card {
+      padding: 27px;
+      border: 1px solid #e7ebef;
+      border-radius: 9px;
+      box-shadow: 0 5px 18px rgba(10,37,64,.05);
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 12px; }
+    .testimonial-card blockquote { font-style: italic; margin-bottom: 18px; }
+    .member { color: var(--navy); font-weight: 700; }
+    .member-role { color: #75818a; font-size: .88rem; }
+
+    /* Footer */
+    footer { background: var(--navy); color: var(--white); padding: 30px 0; }
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .social-links { display: flex; gap: 15px; align-items: center; }
+    .social-links a {
+      color: var(--white);
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .85rem;
+      font-weight: 700;
+      transition: background .2s ease, color .2s ease;
+    }
+    .social-links a:hover { background: var(--gold); color: var(--navy); }
+    .copyright { font-size: .9rem; color: #e5eaf0; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .navbar { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 5%;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        border-top: 1px solid rgba(255,255,255,.15);
+      }
+      .nav-links.open { display: flex; }
+      .hero { min-height: 500px; background-position: 58% center; }
+      .hero-content { padding: 75px 0; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .footer-content { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="index.html" aria-label="AFS Flex Spaces home">AFS <span>FLEX SPACES</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+              aria-expanded="false" aria-controls="primaryNav">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="primaryNav">
+          <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="amenities.html">Amenities</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">A better place to work</p>
+          <h1>Welcome to AFS Flex Spaces</h1>
+          <p class="tagline">Your Goals. Our Space.</p>
+          <a class="gold-button" href="contact.html">Book a Tour</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Why Choose Us</h2>
+          <p>We make work easier with comfortable spaces, practical services and plans that suit your needs.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">₹</div>
+            <h3>Affordable</h3>
+            <p>Professional workspaces at prices that help you manage your budget.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">↔</div>
+            <h3>Flexible Plans</h3>
+            <p>Choose a workspace option that fits your schedule and way of working.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌖</div>
+            <h3>Prime Locations</h3>
+            <p>Work from convenient business locations with easy access to essentials.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◷</div>
+            <h3>24/7 Access</h3>
+            <p>Enjoy round-the-clock access, subject to your membership and location rules.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-heading">
+          <h2>What Our Members Say</h2>
+          <p>A welcoming space can make every workday more productive.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“The workspace is comfortable and helps me stay focused. I enjoy working here.”</blockquote>
+            <p class="member">Riya Mehta</p>
+            <p class="member-role">Freelance Designer</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“The flexible plans make it easy for our small team to work together.”</blockquote>
+            <p class="member">Arjun Patel</p>
+            <p class="member-role">Startup Founder</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“A professional environment, helpful facilities and a great place to meet clients.”</blockquote>
+            <p class="member">Neha Kapoor</p>
+            <p class="member-role">Business Consultant</p>
+          </article>
+        </div>
+        <p style="text-align:center; color:#75818a; font-size:.82rem; margin-top:22px;">
+          Note: These testimonials are fictional examples created for the college assignment.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener">f</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener">ig</a>
+        <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+      </div>
+      <p class="copyright">© 2026 AFS Flex Spaces. Est. 2022.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const primaryNav = document.getElementById("primaryNav");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = primaryNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close the mobile menu after a navigation link is selected.
+    primaryNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        primaryNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>

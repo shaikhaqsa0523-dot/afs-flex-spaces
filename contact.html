@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | AFS Flex Spaces</title>
+<style>
+:root{--navy:#0A2540;--gold:#C9A227;--white:#fff;--charcoal:#2D3436;--muted:#667085;--light:#F5F7FA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--charcoal);background:#fff;line-height:1.6}
+a{text-decoration:none}
+header{background:var(--navy);color:#fff;padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand-logo{display:inline-flex;align-items:center;gap:10px;color:var(--gold);white-space:nowrap}
+.brand-mark{width:46px;height:46px;flex:0 0 46px;padding:3px;border:1px solid rgba(201,162,39,.75);border-radius:9px 9px 3px 9px}
+.brand-wordmark{display:flex;flex-direction:column;line-height:1.05}
+.brand-wordmark strong{color:#fff;font-size:1.45rem;font-weight:800;letter-spacing:2px}
+.brand-wordmark span{color:var(--gold);font-size:.67rem;font-weight:700;letter-spacing:2.1px;margin-top:5px}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:#fff;font-size:.92rem;font-weight:600}
+nav a:hover,nav a.active{color:var(--gold)}
+.menu-toggle{display:none;background:none;color:#fff;border:1px solid var(--gold);border-radius:5px;padding:7px 11px;font-size:1.25rem;cursor:pointer}
+.hero{background:var(--light);text-align:center;padding:55px 20px 38px}
+.hero h1{color:var(--navy);font-size:clamp(2rem,4vw,2.8rem);margin-bottom:9px}
+.hero p{color:var(--muted);max-width:650px;margin:auto}
+.contact-layout{max-width:1080px;margin:0 auto;padding:45px 22px 65px;display:grid;grid-template-columns:1.35fr .85fr;gap:30px;align-items:start}
+.form-card,.details-card{background:#fff;border:1px solid #E6E9EF;border-radius:12px;padding:28px;box-shadow:0 5px 18px rgba(10,37,64,.07)}
+.form-card h2,.details-card h2{color:var(--navy);font-size:1.4rem;margin-bottom:8px}
+.intro{color:var(--muted);font-size:.94rem;margin-bottom:22px}
+.form-group{margin-bottom:16px}
+label{display:block;color:var(--charcoal);font-weight:700;font-size:.92rem;margin-bottom:6px}
+input,select{width:100%;padding:12px 13px;border:1px solid #CDD4DD;border-radius:6px;font:inherit;color:var(--charcoal);background:#fff}
+input:focus,select:focus{outline:2px solid rgba(201,162,39,.35);border-color:var(--gold)}
+.submit-btn{display:inline-block;width:100%;border:0;border-radius:6px;background:var(--gold);color:var(--navy);font-size:1rem;font-weight:700;padding:13px 18px;cursor:pointer;margin-top:4px}
+.submit-btn:hover{background:#DDBB4B}
+.details-card{background:var(--navy);color:#fff}
+.details-card h2{color:#fff;margin-bottom:15px}
+.detail-item{display:flex;gap:12px;align-items:flex-start;margin:17px 0;color:#fff}
+.detail-icon{color:var(--gold);font-size:1.2rem;min-width:24px}
+.detail-item a{color:#fff;overflow-wrap:anywhere}
+.detail-item a:hover{color:var(--gold)}
+.team-note{border-top:1px solid rgba(255,255,255,.2);margin-top:24px;padding-top:20px;color:#F1F4F8;font-size:.95rem}
+.form-message{display:none;margin-top:15px;padding:12px;border-radius:6px;background:#FFF8E5;color:#59440B;font-size:.9rem}
+footer{background:var(--navy);color:#fff;text-align:center;padding:25px 15px}
+.socials{display:flex;justify-content:center;gap:22px;margin-bottom:10px}
+.socials a{color:#fff;font-size:.9rem}
+.socials a:hover{color:var(--gold)}
+footer p{font-size:.85rem;color:#E8EDF3}
+@media(max-width:900px){nav{gap:13px}}
+@media(max-width:700px){
+header{flex-wrap:wrap}.menu-toggle{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:0;padding-top:8px}
+nav.show{display:flex}nav a{width:100%;padding:11px 0;border-top:1px solid rgba(255,255,255,.12)}
+.contact-layout{grid-template-columns:1fr;padding-top:30px}
+.form-card,.details-card{padding:22px}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand-logo" href="index.html" aria-label="AFS Flex Spaces home">
+<svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="AFS monogram">
+<path d="M7 40V19L24 7L41 19V40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15 40V25H33V40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M19 32H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="24" cy="18" r="2.2" fill="currentColor"/>
+</svg>
+<span class="brand-wordmark"><strong>AFS</strong><span>FLEX SPACES</span></span>
+</a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+<nav id="mainNav">
+<a href="index.html">Home</a><a href="about.html">About Us</a><a href="plans.html">Plans &amp; Pricing</a><a href="amenities.html">Amenities</a><a href="locations.html">Locations</a><a href="contact.html" class="active" aria-current="page">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Book a Free Tour</h1>
+<p>Visit AFS Flex Spaces and find the workspace that suits your needs. Fill in the form below and our team will get in touch.</p>
+</section>
+
+<main class="contact-layout">
+<section class="form-card">
+<h2>Tour Booking Form</h2>
+<p class="intro">Please share your details and preferred plan.</p>
+<form id="bookingForm">
+<div class="form-group">
+<label for="name">Name</label>
+<input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+</div>
+<div class="form-group">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+</div>
+<div class="form-group">
+<label for="phone">Phone</label>
+<input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" required pattern="[0-9+() -]{8,18}" title="Please enter a valid phone number.">
+</div>
+<div class="form-group">
+<label for="plan">Select Plan</label>
+<select id="plan" name="plan" required>
+<option value="" disabled selected>Choose a plan</option>
+<option value="Hot Desk - Daily">Hot Desk – Daily (₹299/day)</option>
+<option value="Hot Desk - Monthly">Hot Desk – Monthly (₹5,999/month)</option>
+<option value="Dedicated Desk">Dedicated Desk (₹9,999/month)</option>
+<option value="Private Cabin">Private Cabin (₹19,999/month)</option>
+<option value="Virtual Office">Virtual Office (₹1,499/month)</option>
+</select>
+</div>
+<div class="form-group">
+<label for="date">Preferred Date</label>
+<input type="date" id="date" name="preferredDate" required>
+</div>
+<button class="submit-btn" type="submit">Submit</button>
+<p class="form-message" id="formMessage" role="status">Thank you! Your details have been entered. This sample form is not connected to a booking system, so please contact our team directly to confirm your tour.</p>
+</form>
+</section>
+
+<aside class="details-card">
+<h2>Contact Details</h2>
+<div class="detail-item"><span class="detail-icon">☎</span><div><strong>Phone</strong><br><a href="tel:+919876543210">+91 98765 43210</a></div></div>
+<div class="detail-item"><span class="detail-icon">✉</span><div><strong>Email</strong><br><a href="mailto:hello@afsflexspaces.com">hello@afsflexspaces.com</a></div></div>
+<p class="team-note">Our team will contact you within 24 hours.</p>
+</aside>
+</main>
+
+<footer>
+<div class="socials"><a href="#" aria-label="Facebook">Facebook</a><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="LinkedIn">LinkedIn</a></div>
+<p>© 2026 AFS Flex Spaces. Est. 2022.</p>
+</footer>
+<script>
+function toggleMenu(){
+ const nav=document.getElementById('mainNav');
+ const button=document.querySelector('.menu-toggle');
+ nav.classList.toggle('show');
+ button.setAttribute('aria-expanded',nav.classList.contains('show'));
+}
+const dateInput=document.getElementById('date');
+const today=new Date();
+const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateInput.min=localToday;
+document.getElementById('bookingForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ document.getElementById('formMessage').style.display='block';
+});
+</script>
+</body>
+</html>

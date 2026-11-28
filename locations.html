@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find AFS Flex Spaces locations in Mumbai, Pune, Bengaluru, Hyderabad and Delhi.">
+  <title>Our Locations | AFS Flex Spaces</title>
+  <style>
+    :root {
+      --navy: #0A2540;
+      --gold: #C9A227;
+      --charcoal: #2D3436;
+      --white: #FFFFFF;
+      --light: #F5F7FA;
+      --muted: #65727B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+    .container { width: min(1160px, 90%); margin: auto; }
+
+    /* Shared AFS header and logo */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      padding: 3px;
+      border: 1px solid rgba(201,162,39,.75);
+      border-radius: 9px 9px 3px 9px;
+    }
+    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-wordmark strong {
+      color: var(--white);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .brand-wordmark span {
+      color: var(--gold);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: 2.1px;
+      margin-top: 5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      font-size: .95rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.5);
+      background: transparent;
+      color: var(--white);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Page introduction */
+    .page-hero {
+      background: linear-gradient(110deg, var(--navy), #173e60);
+      color: var(--white);
+      text-align: center;
+      padding: 68px 0;
+    }
+    .page-hero .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 12px;
+    }
+    .page-hero p { max-width: 680px; margin: auto; color: #e6edf4; }
+
+    /* Location cards */
+    .locations-section { padding: 72px 0 84px; background: var(--light); }
+    .section-intro { text-align: center; margin-bottom: 38px; }
+    .section-intro h2 {
+      color: var(--navy);
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      margin-bottom: 8px;
+    }
+    .section-intro p { color: var(--muted); }
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+    .location-card {
+      background: var(--white);
+      border: 1px solid #e0e6eb;
+      border-radius: 11px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(10,37,64,.07);
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .location-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(10,37,64,.12);
+    }
+    .location-photo {
+      display: block;
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      background: #dce4eb;
+    }
+    .location-info {
+      padding: 23px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+    }
+    .city-name {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 9px;
+    }
+    .address {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 20px;
+      min-height: 52px;
+    }
+    .directions-btn {
+      display: inline-block;
+      margin-top: auto;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 19px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: .92rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .directions-btn:hover {
+      background: #ddb638;
+      transform: translateY(-1px);
+    }
+
+    /* Shared footer */
+    footer { background: var(--navy); color: var(--white); padding: 30px 0; }
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .social-links { display: flex; gap: 15px; align-items: center; }
+    .social-links a {
+      color: var(--white);
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .85rem;
+      font-weight: 700;
+      transition: background .2s ease, color .2s ease;
+    }
+    .social-links a:hover { background: var(--gold); color: var(--navy); }
+    .copyright { font-size: .9rem; color: #e5eaf0; }
+
+    @media (max-width: 950px) {
+      .nav-links { gap: 15px; }
+      .locations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .navbar { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 5%;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        border-top: 1px solid rgba(255,255,255,.15);
+      }
+      .nav-links.open { display: flex; }
+      .locations-grid { grid-template-columns: 1fr; }
+      .location-photo { height: 220px; }
+      .footer-content { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="brand-logo" href="index.html" aria-label="AFS Flex Spaces home">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="AFS monogram">
+          <path d="M7 40V19L24 7L41 19V40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 40V25H33V40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M19 32H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="24" cy="18" r="2.2" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark">
+          <strong>AFS</strong>
+          <span>FLEX SPACES</span>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+              aria-expanded="false" aria-controls="primaryNav">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="amenities.html">Amenities</a></li>
+          <li><a class="active" href="locations.html" aria-current="page">Locations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Find your place to grow</p>
+        <h1>Our Locations</h1>
+        <p>Discover convenient workspaces in five major Indian business cities. Choose a location that works for you.</p>
+      </div>
+    </section>
+
+    <section class="locations-section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Work Closer to Your Goals</h2>
+          <p>Explore our locations and get directions to your preferred workspace.</p>
+        </div>
+
+        <div class="locations-grid">
+          <article class="location-card">
+            <img class="location-photo"
+                 src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=900&q=85"
+                 alt="Mumbai city skyline and buildings" loading="lazy">
+            <div class="location-info">
+              <h3 class="city-name">Mumbai</h3>
+              <p class="address">3rd Floor, Trade Crest, Bandra West, Mumbai 400050</p>
+              <a class="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=3rd+Floor%2C+Trade+Crest%2C+Bandra+West%2C+Mumbai+400050" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <img class="location-photo"
+                 src="https://images.unsplash.com/photo-1567157577867-05f1d2b5b6b2?auto=format&fit=crop&w=900&q=85"
+                 alt="Pune city buildings" loading="lazy">
+            <div class="location-info">
+              <h3 class="city-name">Pune</h3>
+              <p class="address">2nd Floor, Palm Court, Viman Nagar, Pune 411014</p>
+              <a class="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=2nd+Floor%2C+Palm+Court%2C+Viman+Nagar%2C+Pune+411014" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <img class="location-photo"
+                 src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=85"
+                 alt="Bengaluru modern commercial buildings" loading="lazy">
+            <div class="location-info">
+              <h3 class="city-name">Bengaluru</h3>
+              <p class="address">4th Floor, Apex Tower, Phase 2, Whitefield, Bengaluru 560066</p>
+              <a class="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=4th+Floor%2C+Apex+Tower%2C+Phase+2%2C+Whitefield%2C+Bengaluru+560066" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <img class="location-photo"
+                 src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85"
+                 alt="Modern high-rise office tower" loading="lazy">
+            <div class="location-info">
+              <h3 class="city-name">Hyderabad</h3>
+              <p class="address">2nd Floor, Vanguard Heights, Block C, Nanakramgunda, Hyderabad 500032</p>
+              <a class="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=2nd+Floor%2C+Vanguard+Heights%2C+Block+C%2C+Nanakramgunda%2C+Hyderabad+500032" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </article>
+
+          <article class="location-card">
+            <img class="location-photo"
+                 src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85"
+                 alt="Delhi city skyline" loading="lazy">
+            <div class="location-info">
+              <h3 class="city-name">Delhi</h3>
+              <p class="address">1st Floor, The Horizon, Tower B, Connaught Place, Delhi 110001</p>
+              <a class="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=1st+Floor%2C+The+Horizon%2C+Tower+B%2C+Connaught+Place%2C+Delhi+110001" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener">f</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener">ig</a>
+        <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+      </div>
+      <p class="copyright">© 2026 AFS Flex Spaces. Est. 2022.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const primaryNav = document.getElementById("primaryNav");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = primaryNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+  </script>
+</body>
+</html>

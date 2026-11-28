@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about AFS Flex Spaces, our mission, vision and founder.">
+  <title>About Us | AFS Flex Spaces</title>
+  <style>
+    :root {
+      --navy: #0A2540;
+      --gold: #C9A227;
+      --charcoal: #2D3436;
+      --white: #FFFFFF;
+      --light: #F5F7FA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--charcoal);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    /* Same header and navigation used across the website */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      color: var(--white);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      font-size: .95rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.5);
+      background: transparent;
+      color: var(--white);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Page introduction */
+    .page-hero {
+      background: linear-gradient(110deg, var(--navy), #173e60);
+      color: var(--white);
+      text-align: center;
+      padding: 76px 0;
+    }
+    .page-hero .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 12px;
+    }
+    .page-hero p { max-width: 680px; margin: auto; color: #e6edf4; }
+
+    section { padding: 76px 0; }
+    .section-heading { text-align: center; margin-bottom: 35px; }
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+    .section-heading p { color: #647078; }
+
+    /* Our story */
+    .story-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.08rem;
+      color: #4f5b62;
+    }
+    .story-content strong { color: var(--navy); }
+
+    /* Mission and vision */
+    .purpose-section { background: var(--light); }
+    .purpose-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .purpose-card {
+      background: var(--white);
+      padding: 34px;
+      border-radius: 9px;
+      border: 1px solid #e7ebef;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 5px 18px rgba(10,37,64,.06);
+    }
+    .purpose-card h3 {
+      color: var(--navy);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .purpose-card p { color: #53616a; }
+
+    /* Founder */
+    .founder-card {
+      max-width: 850px;
+      margin: auto;
+      padding: 42px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: var(--light);
+      border-left: 5px solid var(--gold);
+      border-radius: 9px;
+    }
+    .founder-mark {
+      flex: 0 0 110px;
+      width: 110px;
+      height: 110px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .founder-info .eyebrow {
+      color: #9b7915;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .founder-info h2 {
+      color: var(--navy);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+    .founder-info h3 {
+      color: #68747c;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .founder-info p { color: #53616a; margin-bottom: 13px; }
+
+    /* Same footer used across the website */
+    footer { background: var(--navy); color: var(--white); padding: 30px 0; }
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .social-links { display: flex; gap: 15px; align-items: center; }
+    .social-links a {
+      color: var(--white);
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .85rem;
+      font-weight: 700;
+      transition: background .2s ease, color .2s ease;
+    }
+    .social-links a:hover { background: var(--gold); color: var(--navy); }
+    .copyright { font-size: .9rem; color: #e5eaf0; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; }
+      .founder-grid { gap: 35px; }
+    }
+    @media (max-width: 700px) {
+      .navbar { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 5%;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        border-top: 1px solid rgba(255,255,255,.15);
+      }
+      .nav-links.open { display: flex; }
+      .purpose-grid { grid-template-columns: 1fr; }
+      .founder-card { padding: 28px; flex-direction: column; align-items: flex-start; }
+      .footer-content { flex-direction: column; text-align: center; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="index.html" aria-label="AFS Flex Spaces home">AFS <span>FLEX SPACES</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu"
+              aria-expanded="false" aria-controls="primaryNav">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="about.html" aria-current="page">About</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="amenities.html">Amenities</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Get to know us</p>
+        <h1>About AFS Flex Spaces</h1>
+        <p>Creating comfortable, professional workspaces that help people and businesses do their best work.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Story</h2>
+        </div>
+        <div class="story-content">
+          <p><strong>AFS Flex Spaces was founded in 2022 by Ms. Aqsa F. Shaikh</strong> with a simple idea: professional workspaces should be affordable and accessible to Indian entrepreneurs. We aim to give freelancers, startups and growing businesses a welcoming place to work, meet and build their ideas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="purpose-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Mission &amp; Vision</h2>
+          <p>The purpose that guides our work and the future we hope to create.</p>
+        </div>
+        <div class="purpose-grid">
+          <article class="purpose-card">
+            <h3>Our Mission</h3>
+            <p>To provide affordable, flexible and inspiring workspaces where freelancers, startups and businesses can work, connect and grow.</p>
+          </article>
+          <article class="purpose-card">
+            <h3>Our Vision</h3>
+            <p>To become India's most trusted co-working brand, with a presence in every major city by 2035.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="founder-card">
+          <div class="founder-mark" aria-hidden="true">AFS</div>
+          <div class="founder-info">
+            <p class="eyebrow">The person behind the idea</p>
+            <h2>Ms. Aqsa F. Shaikh</h2>
+            <h3>Founder &amp; CEO</h3>
+            <p>Ms. Shaikh's vision is to make quality workspaces more accessible to people with ideas and ambition. She believes that the right environment can help entrepreneurs connect, collaborate and turn their goals into achievements.</p>
+            <p>Her aim is to grow AFS Flex Spaces into a trusted co-working brand across India's major cities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener">f</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener">ig</a>
+        <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
+      </div>
+      <p class="copyright">© 2026 AFS Flex Spaces. Est. 2022.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const primaryNav = document.getElementById("primaryNav");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = primaryNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close the mobile menu after a navigation link is selected.
+    primaryNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        primaryNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
